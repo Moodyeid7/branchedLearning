@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>חקירת כרומטוגרמה — תרחיש מסתעף</title>
+<style>
+:root{--ink:#17324d;--muted:#526a7f;--blue:#dceafa;--blue2:#4f83b5;--teal:#ddf3ee;--green:#167d66;--amber:#fff0d7;--orange:#ae7015;--rose:#fbe4e4;--red:#b44c4c;--line:#d9e2eb;--paper:#fff;--bg:#f3f6fa;--purple:#f0eafa;--purpleline:#8a73a4;--shadow:0 8px 24px rgba(24,51,77,.08)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,"Noto Sans Hebrew",sans-serif;line-height:1.55}.wrap{max-width:1320px;margin:auto;padding:26px 22px 48px}.hero{background:linear-gradient(125deg,#17324d,#275c7e);color:#fff;border-radius:24px;padding:28px 34px;margin-bottom:20px;box-shadow:var(--shadow)}.eyebrow{font-size:.82rem;letter-spacing:.04em;opacity:.84}.hero h1{margin:5px 0 7px;font-size:clamp(1.55rem,3vw,2.35rem);line-height:1.2}.hero p{margin:0;max-width:900px;color:#e1edf6}.layout{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(330px,.75fr);gap:20px;align-items:start}.panel{background:var(--paper);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:24px}.stage-line{display:flex;align-items:center;gap:10px;color:var(--muted);font-weight:700;font-size:.88rem;margin-bottom:14px}.pill{background:#edf3f8;border-radius:99px;padding:5px 11px;color:var(--ink);font-size:.8rem}.screen h2{font-size:1.42rem;margin:0 0 8px}.screen p{margin:8px 0 12px}.lead{font-size:1.04rem}.hint{border-right:4px solid var(--blue2);background:#f2f7fb;padding:12px 15px;border-radius:10px;margin:16px 0;color:#314e68}.warning{border-right:4px solid var(--orange);background:#fff8eb;padding:12px 15px;border-radius:10px;margin:14px 0;color:#704b16}.success{border-right:4px solid var(--green);background:#edf8f5;padding:12px 15px;border-radius:10px;margin:14px 0;color:#145e4f}.choice-list{display:grid;gap:10px;margin:16px 0}.choice{border:1.5px solid var(--line);border-radius:14px;padding:13px 15px;text-align:right;background:#fff;color:var(--ink);font:inherit;cursor:pointer;transition:.15s}.choice:hover,.choice:focus{border-color:var(--blue2);background:#f4f8fc;outline:3px solid #d6e7f6}.choice strong{display:block;font-size:1rem;margin-bottom:2px}.choice span{display:block;color:var(--muted);font-size:.91rem}.choice.good{border-color:#87c9b8;background:var(--teal)}.choice.caution{border-color:#e4bd77;background:var(--amber)}.choice.risky{border-color:#e2a0a0;background:var(--rose)}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.primary,.secondary{border:0;border-radius:11px;padding:11px 17px;font:inherit;font-weight:700;cursor:pointer}.primary{background:#1f5d82;color:white}.primary:hover{background:#174765}.secondary{background:#edf2f7;color:var(--ink)}.secondary:hover{background:#dfe8f0}.disabled{opacity:.55;cursor:not-allowed}.sidebar{display:grid;gap:16px}.side-title{margin:0 0 4px;font-size:1.05rem}.chart-note{font-size:.82rem;color:var(--muted);margin:8px 0 0}.chart-wrap{width:100%;overflow:hidden}.chart-wrap svg{display:block;width:100%;height:auto}.status-list{display:grid;gap:8px;margin:14px 0 0}.status{display:flex;align-items:center;gap:8px;font-size:.9rem}.dot{width:10px;height:10px;border-radius:50%;background:#b7c4cf;flex:none}.dot.bad{background:#c85a5a}.dot.ok{background:#278770}.history{display:grid;gap:8px;max-height:220px;overflow:auto}.run{border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:.82rem}.run b{display:block}.small{font-size:.86rem;color:var(--muted)}.candidate-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(195px,1fr));gap:12px;margin:16px 0}.candidate{border:1px solid var(--line);border-radius:15px;padding:12px;background:#fff}.candidate h3{font-size:.97rem;margin:0 0 4px}.candidate p{font-size:.82rem;color:var(--muted);margin:4px 0 8px}.candidate .chart-wrap{margin:6px 0}.candidate button{width:100%}.reflection{width:100%;min-height:90px;border:1px solid #b8c7d4;border-radius:12px;padding:12px;font:inherit;resize:vertical}.foot{margin-top:20px;color:#6b7c8d;font-size:.82rem;text-align:center}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.sidebar{grid-template-columns:1fr 1fr}.sidebar .graph-panel{grid-column:1/-1}}
+@media(max-width:560px){.wrap{padding:13px 10px 30px}.hero{padding:21px 20px;border-radius:17px}.panel{padding:17px}.sidebar{grid-template-columns:1fr}.sidebar .graph-panel{grid-column:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <div class="eyebrow">תרחיש מסתעף ללמידה פעילה · הדגמה אינטראקטיבית</div>
+  <h1>חקירת כרומטוגרמה: שלוש תקלות, החלטות אחת בכל פעם</h1>
+  <p>קבלו החלטות, בדקו מה השתנה בכרומטוגרמה, ואז החליטו מה לבדוק הלאה. המטרה היא לבחור ריצה שאפשר להצדיק — לא רק גרף שנראה יפה.</p>
+</header>
+<div class="layout">
+  <main class="panel screen" id="screen" aria-live="polite"></main>
+  <aside class="sidebar">
+    <section class="panel graph-panel">
+      <h2 class="side-title">הכרומטוגרמה הנוכחית</h2>
+      <div class="chart-wrap" id="mainChart"></div>
+      <p class="chart-note">הגרף סכמטי לצורכי הוראה. הקווים המקווקווים מציינים זמני שהייה צפויים לפי הריצה התקינה.</p>
+      <div class="status-list" id="statusList"></div>
+    </section>
+    <section class="panel">
+      <h2 class="side-title">יומן הריצות</h2>
+      <p class="small">כל החלטה מתעדכנת כאן כדי לאפשר השוואה בין השלבים.</p>
+      <div class="history" id="history"></div>
+    </section>
+  </aside>
+</div>
+<p class="foot">תרחיש בדיוני וסכמטי. יש לבדוק התאמה לתנאי השיטה ולמכשיר לפני שימוש הוראתי או מעבדתי.</p>
+</div>
+<script>
+const initial={noise:true,overload:true,strongSolvent:true,highOrganic:true,flowChanged:false,methodConfounded:false,sampleDiluted:false};
+let s={...initial};
+let screen='welcome';
+let initialGuess='';
+let firstAction='';
+let shapePath='';
+let shapeBaseline=null;
+let retentionPath='';
+let diagnosisKnown=true;
+let history=[];
+let chosenFinal='';
+let reflectionText='';
+let stage=0;
+
+function clone(x){return JSON.parse(JSON.stringify(x))}
+function addRun(name,note,state=s){history.unshift({name,note,state:clone(state)});}
+function hasFronting(st){return st.overload||st.strongSolvent}
+function chartSvg(st,compact=false){
+  const W=compact?330:600, H=compact?170:270;
+  const left=compact?34:54, right=W-(compact?13:22), top=compact?12:18, bottom=H-(compact?31:42);
+  const plotW=right-left, plotH=bottom-top;
+  const baseCenters=[left+plotW*.18,left+plotW*.38,left+plotW*.61,left+plotW*.82];
+  const scale=(st.highOrganic?0.80:1)*(st.flowChanged?1.08:1)*(st.methodConfounded?1.15:1);
+  const centers=baseCenters.map(c=>left+(c-left)*scale);
+  const widths=compact?6:9;
+  function yAt(x){
+    let signal=0;
+    centers.forEach((c,i)=>{
+      const front=(st.strongSolvent&&i<2)||(st.overload&&i===1);
+      const dx=x-c;
+      const sigma=front?(dx<0?widths*2.1:widths*.68):widths;
+      let amp=[1.05,.82,.94,.73][i];
+      if(st.overload&&i===1) amp*=1.12;
+      if(st.overload&&i===0) amp*=1.12;
+      if(st.sampleDiluted) amp*=.78;
+      signal+=amp*Math.exp(-.5*Math.pow(dx/sigma,2));
+    });
+    const noise=st.noise?(compact?1.8:2.6)*(Math.sin(x*.37)+.58*Math.sin(x*.91)+.32*Math.sin(x*1.73)):0;
+    const raw=bottom-5-signal*(plotH*.69)-noise;
+    return Math.max(top+3,Math.min(bottom-2,raw));
+  }
+  let path='';
+  for(let x=left;x<=right;x+=2){path+=(x===left?'M':'L')+x.toFixed(1)+','+yAt(x).toFixed(1)+' ';}
+  const grid=[];
+  for(let i=0;i<4;i++){const y=top+plotH*(i+1)/5;grid.push(`<line x1="${left}" y1="${y}" x2="${right}" y2="${y}" stroke="#e8eef3" stroke-width="1"/>`)}
+  const refLines=baseCenters.map(c=>`<line x1="${c}" y1="${top}" x2="${c}" y2="${bottom}" stroke="#9aaab8" stroke-dasharray="4 4" stroke-width="1"/>`).join('');
+  const ticks=[0,1,2,3,4,5].map((n)=>{const x=left+plotW*n/5;return `<text x="${x}" y="${bottom+17}" text-anchor="middle" font-size="${compact?9:11}" fill="#587086">${n}</text>`}).join('');
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="תרשים סכמטי של כרומטוגרמה"><rect x="0" y="0" width="${W}" height="${H}" rx="12" fill="#fff"/>${grid.join('')}${refLines}<line x1="${left}" y1="${bottom}" x2="${right}" y2="${bottom}" stroke="#456176" stroke-width="1.5"/><line x1="${left}" y1="${top}" x2="${left}" y2="${bottom}" stroke="#456176" stroke-width="1.5"/><path d="${path}" fill="none" stroke="#176c91" stroke-width="${compact?2:2.6}" stroke-linejoin="round" stroke-linecap="round"/><text x="${left+plotW/2}" y="${H-4}" text-anchor="middle" font-size="${compact?9:11}" fill="#496174">זמן שהייה (דקות)</text><text transform="translate(${compact?12:16},${top+plotH/2}) rotate(-90)" text-anchor="middle" font-size="${compact?9:11}" fill="#496174">תגובה</text>${ticks}<text x="${right}" y="${top+12}" text-anchor="end" font-size="${compact?7:9}" fill="#71869a">קו מקווקו: מיקום צפוי</text></svg>`;
+}
+function snapshotStatus(st){
+  const front=hasFronting(st);
+  return `<div class="status"><i class="dot ${st.noise?'bad':'ok'}"></i><span>קו בסיס: ${st.noise?'רועש':'יציב'}</span></div><div class="status"><i class="dot ${front?'bad':'ok'}"></i><span>צורת פסגות: ${front?'חזית / עיוות':'קרובה לסימטרית'}</span></div><div class="status"><i class="dot ${st.highOrganic?'bad':'ok'}"></i><span>זמן שהייה: ${st.highOrganic?'מוקדם מהצפוי':'קרוב לרפרנס'}</span></div>${st.methodConfounded?'<div class="status"><i class="dot bad"></i><span>השוואה: שונו כמה תנאים יחד</span></div>':''}`;
+}
+function updateSidebar(){
+  document.getElementById('mainChart').innerHTML=chartSvg(s);
+  document.getElementById('statusList').innerHTML=snapshotStatus(s);
+  document.getElementById('history').innerHTML=history.length?history.map(r=>`<div class="run"><b>${r.name}</b>${r.note}</div>`).join(''):'<div class="run small">הריצות שיבוצעו יופיעו כאן.</div>';
+}
+function progress(label,num){return `<div class="stage-line"><span class="pill">שלב ${num} מתוך 6</span><span>${label}</span></div>`}
+function button(label,action,cls='primary'){return `<button class="${cls}" data-action="${action}">${label}</button>`}
+function choice(title,detail,action,choiceId,cls=''){return `<button class="choice ${cls}" data-action="${action}" data-choice="${choiceId}"><strong>${title}</strong><span>${detail}</span></button>`}
+function render(){
+  const el=document.getElementById('screen');
+  let h='';
+  if(screen==='welcome'){
+    h=`<div class="stage-line"><span class="pill">מטרת הפעילות</span><span>אבחון מבוסס ראיות, בדיקה מבוקרת ונימוק</span></div><h2>הסיפור</h2><p class="lead">אתם אחראים לבדוק תערובת בדיונית בעזרת HPLC בשיטת reversed-phase. הריצה האחרונה אינה מוכנה לדיווח: קו הבסיס רועש, אחת הפסגות הקדמיות מעוותת, והפסגות מופיעות מוקדם מהצפוי.</p><div class="hint"><b>המשימה:</b> התקדמו דרך ההחלטות, שימו לב מה כל פעולה משנה ומה היא משאירה ללא פתרון, ובסוף בחרו איזו כרומטוגרמה להגיש.</div><p class="small">אין ציון על ניחוש ראשון. חשוב יותר להסביר מה למדתם מכל ריצה ולשנות גורם אחד בכל בדיקה.</p><div class="actions">${button('התחילו בבדיקת הכרומטוגרמה','start')}</div><details style="margin-top:18px"><summary style="cursor:pointer;font-weight:700;color:#35556f">הערות למנחה: מסלול מומלץ להדגמה</summary><ol><li>בקשו מהמשתתפים לנחש מה גורם לבעיה לפני הצגת רמזים נוספים.</li><li>בחרו תחילה שינוי של הגרדיאנט וקצב הזרימה יחד, כדי להראות שיפור לכאורה אך קושי לייחס את השינוי לגורם.</li><li>חזרו לתנאי הייחוס, ייצבו את קו הבסיס, ואז בדקו עומס דגימה וממס הזרקה בנפרד.</li><li>סיימו בבדיקת הרכב הפאזה הניידת ובבחירת כרומטוגרמה להגשה.</li></ol></details>`;
+  } else if(screen==='guess'){
+    h=`${progress('מבט ראשון: מה הסבר ראשוני לתוצאה?',1)}<h2>לפני שמתקנים — מה החשד הראשון שלכם?</h2><p>בחרו את ההשערה שנראית לכם הכי סבירה לפי הסימן שתפס את עיניכם. ייתכנו כמה בעיות במקביל.</p><div class="choice-list">${choice('בועות אוויר במערכת','עשויות להסביר קו בסיס רועש או תגובה לא יציבה.','guess','bubbles')}${choice('עומס דגימה או ממס הזרקה חזק','עשויים להסביר עיוות בצורת פסגה.','guess','shape')}${choice('הרכב פאזה ניידת שונה מהשיטה','עשוי להסביר זמני שהייה מוקדמים.','guess','retention')}</div>`;
+  } else if(screen==='guessFeedback'){
+    const txt=initialGuess==='bubbles'?'זיהיתם את קו הבסיס כרמז ראשון. זה עדיין לא מסביר את עיוות הפסגה ואת זמני השהייה.':initialGuess==='shape'?'זיהיתם את עיוות הפסגה. גם קו הבסיס וזמני השהייה מצביעים על בעיות נוספות.':'זיהיתם את הסטייה בזמני השהייה. קו הבסיס וצורת הפסגה עדיין דורשים הסבר.';
+    h=`${progress('משווים בין ההשערה לבין שאר הראיות',1)}<h2>ההשערה הראשונה היא נקודת פתיחה</h2><div class="hint">${txt}</div><p>אותה כרומטוגרמה מציגה שלושה סוגי סימנים. נבדוק אותם בשלבים, בלי להניח שגורם יחיד מסביר הכול.</p><div class="actions">${button('לבחור פעולה ראשונה','toFirst')}</div>`;
+  } else if(screen==='first'){
+    h=`${progress('בחירת פעולה ראשונה',2)}<h2>מה תבדקו תחילה?</h2><p>הדדליין מתקרב. בחרו פעולה אחת והסתכלו על ההשלכה שלה.</p><div class="choice-list">${choice('לטהר / לנקז את המערכת','בדיקה ממוקדת בקו הבסיס; שאר תנאי השיטה נשארים קבועים.','first','purge','good')}${choice('לדלל את הדגימה','בודק עומס דגימה, אך אינו מטפל בקו הבסיס או בהרכב הפאזה הניידת.','first','dilute','caution')}${choice('לשנות יחד את הגרדיאנט ואת קצב הזרימה','עשוי להזיז פסגות, אך יקשה לדעת איזה שינוי גרם לתוצאה.','first','multiple','risky')}</div>`;
+  } else if(screen==='firstFeedback'){
+    let msg='';
+    if(firstAction==='purge')msg='קו הבסיס התייצב. שתי הבעיות האחרות נשארו: הפסגה עדיין מעוותת והפסגות עדיין מוקדמות.';
+    if(firstAction==='dilute')msg='גובה הפסגה קטן בעקבות דילול חלקי, אך ה-fronting נשאר. קו הבסיס עדיין רועש, ולכן עדיין קשה לפרש את הריצה.';
+    if(firstAction==='multiple')msg='זמני הפסגות נראו קרובים יותר לרפרנס, אבל שיניתם שני תנאים יחד. אי אפשר לייחס את השיפור לגורם מסוים; חזרו לתנאי השיטה ובדקו גורם אחד בכל פעם.';
+    h=`${progress('תוצאה ראשונה: מה השתנה ומה נשאר?',2)}<h2>הריצה החדשה לא פתרה את הכול</h2><div class="${firstAction==='purge'?'success':'warning'}">${msg}</div><p>רשמו לעצמכם: איזו בעיה השתנתה? איזו בעיה נשארה? מה אפשר להסיק בביטחון?</p><div class="actions">${button('להמשיך ולייצב את קו הבסיס','toBaseline')}</div>`;
+  } else if(screen==='baseline'){
+    h=`${progress('מייצבים את קו הבסיס',3)}<h2>כעת צריך קו בסיס יציב</h2>`;
+    if(s.noise){h+=`<p>הקו עדיין רועש. לפני שמפרשים צורת פסגות או זמני שהייה, בחרו בדיקה ממוקדת במערכת.</p><div class="hint">הפעולה: לטהר / לנקז את המערכת ולחזור על אותה הזרקה, בלי לשנות את שאר התנאים.</div><div class="actions">${button('לטהר את המערכת ולחזור על ההזרקה','purgeNow')}</div>`}
+    else{h+=`<div class="success">קו הבסיס יציב. עכשיו אפשר לראות בבירור שהעיוות בצורת הפסגה עדיין קיים.</div><div class="actions">${button('לעבור לבדיקת צורת הפסגה','toShape')}</div>`}
+  } else if(screen==='baselineFeedback'){
+    h=`${progress('הקו התייצב; עוברים לסימן הבא',3)}<h2>בעיה אחת נפתרה — שתיים עדיין פתוחות</h2><div class="success">הרעש פחת לאחר טיהור המערכת. השינוי הזה לא תיקן את צורת הפסגה ולא שינה את הרכב הפאזה הניידת.</div><p>עכשיו נבודד את מקור ה-fronting. גם עומס דגימה וגם ממס הזרקה חזק יכולים ליצור עיוות דומה.</p><div class="actions">${button('להשוות בין בדיקות מבוקרות','toShape')}</div>`;
+  } else if(screen==='shape'){
+    h=`${progress('בדיקה מבוקרת של צורת הפסגה',4)}<h2>ה-fronting יכול לנבוע מיותר מגורם אחד</h2><p>בתרחיש הזה הדגימה מרוכזת, וגם ממס ההזרקה חזק יחסית לפאזה הניידת בתחילת השיטה. בחרו איזה גורם לבדוק ראשון — ושנו אותו בלבד.</p><div class="hint">השוואת מקרים: שתי הריצות יכולות להראות פסגה מעוותת, אבל הרכב הדגימה ותנאי ההזרקה שונים. הראיות שיתגלו יעזרו להבחין בין ההסברים.</div><div class="choice-list">${choice('להפחית את כמות האנליט בלבד','להכין דגימה מדוללת יותר באותו ממס ובאותו נפח הזרקה.','shape','load','good')}${choice('להחליש את ממס ההזרקה בלבד','לשמור על אותה כמות אנליט ואותו נפח, ולשנות רק את ממס הדגימה.','shape','solvent','caution')}${choice('לשנות גם ריכוז וגם ממס יחד','עשוי לשפר את הצורה, אך לא יבודד את הסיבה.','shape','both','risky')}</div>`;
+  } else if(screen==='shapeFeedback'){
+    let msg='';
+    if(shapePath==='load')msg='ה-fronting פחת, והתגובה ירדה. נשאר עיוות קל — ממס ההזרקה עדיין יכול לתרום לו.';
+    if(shapePath==='solvent')msg='ה-fronting פחת, בעיקר בפסגות המוקדמות. נשאר עיוות קל — עומס הדגימה עדיין יכול לתרום לו.';
+    if(shapePath==='both')msg='צורת הפסגה השתפרה, אבל שיניתם שני גורמים יחד. התוצאה נראית טובה יותר, אך אינכם יודעים איזה שינוי היה נחוץ.';
+    h=`${progress('תוצאת בדיקת צורת הפסגה',4)}<h2>הגרף השתנה — מה אפשר להסיק?</h2><div class="${shapePath==='both'?'warning':'success'}">${msg}</div>`;
+    if(shapePath==='both')h+=`<p>אם מטרתכם רק לקבל גרף שימושי, זו התקדמות. אם חשוב להסביר את הגורם, צריך לחזור לריצה המקורית ולבדוק משתנה אחד בכל פעם.</p><div class="actions">${button('להמשיך עם הסתייגות: הסיבה לא בודדה','toRetention')}${button('להציג השוואה מבוקרת לפני שממשיכים','controlledCompare','secondary')}</div>`;
+    else h+=`<p>הבדיקה עזרה, אך לא הסירה את כל העיוות. עכשיו בדקו את הגורם השני, תוך שמירה על שאר התנאים.</p><div class="actions">${button(shapePath==='load'?'להחליש עכשיו את ממס ההזרקה בלבד':'להפחית עכשיו את כמות האנליט בלבד','secondShapeTest')}</div>`;
+  } else if(screen==='compare'){
+    const base=shapeBaseline||s;
+    const loadOnly={...base,noise:false,overload:false};
+    const solventOnly={...base,noise:false,strongSolvent:false};
+    h=`${progress('השוואת מקרים: מה השתנה בכל ריצה?',4)}<h2>בדיקה אחת בכל פעם מאפשרת לפרש את השינוי</h2><p>השוו בין שתי ריצות, כאשר בשתיהן קו הבסיס כבר יציב וזמני השיטה נשמרו.</p><div class="candidate-grid"><article class="candidate"><h3>ריצה A · פחות אנליט</h3><div class="chart-wrap">${chartSvg(loadOnly,true)}</div><p>הריכוז הופחת; ממס ההזרקה נשאר חזק.</p></article><article class="candidate"><h3>ריצה B · ממס חלש יותר</h3><div class="chart-wrap">${chartSvg(solventOnly,true)}</div><p>ממס הדגימה הוחלש; כמות האנליט נשמרה.</p></article></div><div class="hint">בתרחיש ההדגמה, כל שינוי מפחית חלק מה-fronting. השילוב נחוץ כדי לקבל פסגה קרובה לסימטרית.</div><div class="actions">${button('להמשיך לבעיה השלישית','toRetention')}</div>`;
+  } else if(screen==='shapeSecondFeedback'){
+    h=`${progress('בדיקה שנייה: הצורה כעת מתקבלת',4)}<h2>שתי בדיקות נפרדות — הסבר חזק יותר</h2><div class="success">לאחר שהפחתתם עומס ושיניתם את ממס ההזרקה בנפרד, הפסגה קרובה לסימטרית. תוכלו להסביר מה תרם לכל שינוי.</div><div class="actions">${button('לעבור לסטייה בזמני השהייה','toRetention')}</div>`;
+  } else if(screen==='retention'){
+    h=`${progress('בודקים את זמני השהייה',5)}<h2>צורת הפסגה השתפרה, אך הפסגות עדיין מוקדמות</h2><p>ההשוואה לרפרנס מראה שכל הפסגות יוצאות מוקדם. בחרו מה לבדוק כדי להבין אם תנאי השיטה תואמים.</p><div class="choice-list">${choice('לבדוק את הרכב הפאזה הניידת מול השיטה','בדיקה ישירה של שיעור הממס האורגני.','retention','composition','good')}${choice('להפחית את קצב הזרימה','יזיז את זמני ההגעה, אך לא יבדוק אם הרכב הפאזה נכון.','retention','flow','caution')}${choice('להאריך את משך הריצה בלבד','ייתן יותר זמן לריצה, אך לא יתקן פסגות שיוצאות מוקדם.','retention','runtime','risky')}</div>`;
+  } else if(screen==='retentionFeedback'){
+    let msg='';
+    if(retentionPath==='composition')msg='נמצא שיעור גבוה מדי של ממס אורגני ביחס לשיטה. לאחר תיקון ההרכב, זמני השהייה מתקרבים לרפרנס.';
+    if(retentionPath==='flow')msg='זמני ההגעה זזו, אבל לא אימתתם את הרכב הפאזה. התאמת קצב לבדה אינה מסבירה את אי-ההתאמה לשיטה.';
+    if(retentionPath==='runtime')msg='משך הריצה התארך, אך הפסגות עדיין יוצאות מוקדם יחסית לרפרנס.';
+    h=`${progress('תוצאת בדיקת השיטה',5)}<h2>האם הבחירה טיפלה בגורם או רק שינתה את התצוגה?</h2><div class="${retentionPath==='composition'?'success':'warning'}">${msg}</div>`;
+    if(retentionPath==='composition')h+=`<p>כעת קו הבסיס יציב, צורת הפסגה קרובה לסימטרית, וזמני השהייה תואמים טוב יותר לרפרנס.</p><div class="actions">${button('לבחור כרומטוגרמה סופית להגשה','toFinal')}</div>`;
+    else h+=`<p>בצעו עכשיו בדיקה ישירה מול המתכון של השיטה, ושנו רק את הרכב הפאזה הניידת.</p><div class="actions">${button('לאמת ולתקן את הרכב הפאזה','correctComposition')}</div>`;
+  } else if(screen==='final'){
+    const c1={...initial};
+    const c2={noise:false,overload:false,strongSolvent:false,highOrganic:true,flowChanged:false,methodConfounded:false,sampleDiluted:true};
+    const c3={noise:false,overload:false,strongSolvent:false,highOrganic:false,flowChanged:false,methodConfounded:false,sampleDiluted:true};
+    h=`${progress('בחירת תוצר ונימוק',6)}<h2>איזו כרומטוגרמה תגישו?</h2><p>השוו בין שלוש הריצות. בחרו את הריצה המתאימה ביותר למטרה, ואז כתבו נימוק קצר.</p><div class="candidate-grid"><article class="candidate"><h3>ריצה 1 · אות חזק</h3><div class="chart-wrap">${chartSvg(c1,true)}</div><p>תגובה גבוהה, אך קו בסיס רועש, fronting וזמני שהייה מוקדמים.</p><button class="secondary" data-action="finalChoice" data-choice="one">לבחור בריצה 1</button></article><article class="candidate"><h3>ריצה 2 · צורה טובה</h3><div class="chart-wrap">${chartSvg(c2,true)}</div><p>קו בסיס וצורת פסגות טובים; זמני השהייה עדיין מוקדמים.</p><button class="secondary" data-action="finalChoice" data-choice="two">לבחור בריצה 2</button></article><article class="candidate"><h3>ריצה 3 · בדיקות מבוקרות</h3><div class="chart-wrap">${chartSvg(c3,true)}</div><p>קו בסיס יציב, פסגות קרובות לסימטריות, וזמנים קרובים לרפרנס. התגובה נמוכה יותר לאחר דילול.</p><button class="secondary" data-action="finalChoice" data-choice="three">לבחור בריצה 3</button></article></div><label for="why"><b>הנימוק שלי:</b> אילו ראיות תמכו בבחירה, ואיזה שינוי היה חשוב במיוחד?</label><textarea class="reflection" id="why" placeholder="כתבו 1–2 משפטים..."></textarea><div id="finalFeedback"></div><div class="actions">${button('סיום והתחלה מחדש','restart','secondary')}</div>`;
+  }
+  el.innerHTML=h;
+  updateSidebar();
+  if(screen==='final'&&reflectionText){const t=document.getElementById('why');if(t)t.value=reflectionText;}
+}
+function go(next){screen=next;render();window.scrollTo({top:0,behavior:'smooth'});}
+function handle(action,choice){
+  if(action==='start'){addRun('ריצה 0 · כרומטוגרמת פתיחה','שלוש בעיות נראות לעין.',s);go('guess');return;}
+  if(action==='guess'){initialGuess=choice;go('guessFeedback');return;}
+  if(action==='toFirst'){go('first');return;}
+  if(action==='first'){
+    firstAction=choice;
+    if(choice==='purge'){s.noise=false;addRun('ריצה 1 · טיהור המערכת','קו הבסיס התייצב; fronting וזמני שהייה מוקדמים נשארו.',s);}
+    if(choice==='dilute'){s.sampleDiluted=true;addRun('ריצה 1 · דילול חלקי','גובה הפסגה קטן; fronting וקו הבסיס הרועש נשארו.',s);}
+    if(choice==='multiple'){s.methodConfounded=true;s.flowChanged=true;addRun('ניסיון לא מבוקר','הפסגות זזו קרוב לרפרנס, אך שונו כמה תנאים יחד ולכן הסיבה לא בודדה.',s);}
+    go('firstFeedback');return;
+  }
+  if(action==='toBaseline'){if(firstAction==='multiple'&&s.methodConfounded){s.methodConfounded=false;s.flowChanged=false;addRun('חזרה לתנאי הייחוס','לאחר שינוי כמה תנאים יחד, החזרתם את השיטה לתנאי הייחוס.',s);}go('baseline');return;}
+  if(action==='purgeNow'){s.noise=false;addRun('ריצה · לאחר טיהור','קו הבסיס יציב; שאר התסמינים נשארו.',s);go('baselineFeedback');return;}
+  if(action==='toShape'){shapeBaseline=clone(s);go('shape');return;}
+  if(action==='shape'){
+    shapePath=choice;
+    if(choice==='load'){s.overload=false;s.sampleDiluted=true;}
+    if(choice==='solvent'){s.strongSolvent=false;}
+    if(choice==='both'){s.overload=false;s.strongSolvent=false;s.sampleDiluted=true;diagnosisKnown=false;}
+    addRun(choice==='both'?'ריצה · שינוי כפול':'ריצה · בדיקה של גורם אחד',choice==='both'?'הצורה השתפרה; הסיבה לא בודדה.':choice==='load'?'עומס הדגימה הופחת בלבד.':'ממס הדגימה הוחלש בלבד.',s);
+    go('shapeFeedback');return;
+  }
+  if(action==='secondShapeTest'){
+    if(shapePath==='load'){s.strongSolvent=false;addRun('ריצה · בדיקת ממס נוספת','נבדק ממס ההזרקה, לאחר בדיקת עומס הדגימה.',s);}
+    else{s.overload=false;s.sampleDiluted=true;addRun('ריצה · בדיקת עומס נוספת','נבדק עומס הדגימה, לאחר בדיקת ממס ההזרקה.',s);}
+    go('shapeSecondFeedback');return;
+  }
+  if(action==='controlledCompare'){go('compare');return;}
+  if(action==='toRetention'){go('retention');return;}
+  if(action==='retention'){
+    retentionPath=choice;
+    if(choice==='composition'){s.highOrganic=false;s.flowChanged=false;addRun('ריצה · הרכב פאזה תוקן','עודף הממס האורגני תוקן לפי השיטה.',s);}
+    if(choice==='flow'){s.flowChanged=true;addRun('ניסיון · שינוי קצב זרימה','זמני ההגעה זזו; הרכב הפאזה לא אומת.',s);}
+    if(choice==='runtime'){addRun('ניסיון · הארכת ריצה','משך הריצה גדל; הסטייה בזמני ההגעה נשארה.',s);}
+    go('retentionFeedback');return;
+  }
+  if(action==='correctComposition'){s.highOrganic=false;s.flowChanged=false;retentionPath='composition';addRun('ריצה · הרכב פאזה תוקן','עודף הממס האורגני תוקן; הזמנים מתקרבים לרפרנס.',s);go('retentionFeedback');return;}
+  if(action==='toFinal'){go('final');return;}
+  if(action==='finalChoice'){
+    chosenFinal=choice;
+    const fb=document.getElementById('finalFeedback');
+    const msgs={one:'האות חזק, אך שלוש הבעיות פוגעות באמינות הפרשנות. בדקו אם גובה הפסגה לבדו מצדיק הגשה.',two:'בחירה סבירה אם צורת הפסגות חשובה, אך אי-ההתאמה בזמני השהייה עדיין דורשת בירור.',three:'זו הריצה המבוססת ביותר על רצף הבדיקות: התגובה נמוכה יותר, אך קו הבסיס, צורת הפסגות והזמנים תומכים בפרשנות טובה יותר.'};
+    fb.innerHTML=`<div class="${choice==='three'?'success':'warning'}"><b>המשוב לבחירה:</b> ${msgs[choice]}</div>`;
+    const t=document.getElementById('why');if(t)reflectionText=t.value;
+    return;
+  }
+  if(action==='restart'){
+    s={...initial};screen='welcome';initialGuess='';firstAction='';shapePath='';shapeBaseline=null;retentionPath='';diagnosisKnown=true;history=[];chosenFinal='';reflectionText='';stage=0;render();window.scrollTo({top:0,behavior:'smooth'});return;
+  }
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-action]');if(b)handle(b.dataset.action,b.dataset.choice)});
+document.addEventListener('input',e=>{if(e.target.id==='why')reflectionText=e.target.value});
+render();
+</script>
+</body>
+</html>
